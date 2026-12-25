@@ -1,5 +1,11 @@
 // Public upstream pull requests, sorted by merge time (UTC).
 window.merges = [
+  {repo: "opensandbox-group/OpenSandbox", number: 4145, date: "2026-12-25", title: "Stop Go readiness polling on authentication or permission errors", zh: "Go SDK 就绪探测遇到认证或权限错误时立即停止重试"},
+  {repo: "QwenLM/qwen-code", number: 21848, date: "2026-12-25", title: "Keep separate background turns distinct during ACP replay", zh: "ACP 回放时保留不同后台轮次的边界"},
+  {repo: "QwenLM/qwen-code", number: 17358, date: "2026-12-25", title: "Add opt-in MCP elicitation support, disabled by default in the CLI", zh: "新增可选的 MCP 信息征询接口，CLI 默认关闭"},
+  {repo: "QwenLM/qwen-code", number: 17323, date: "2026-12-25", title: "Warn when a skill needs an unavailable MCP server", zh: "激活技能时提示不可用的 MCP 服务依赖"},
+  {repo: "QwenLM/qwen-code", number: 22337, date: "2026-12-25", title: "Record token usage for model calls that finish after the timeout", zh: "补记超过时限才完成的模型调用所消耗的令牌"},
+  {repo: "starixs/StarDive", number: 280, date: "2026-12-24", title: "Decode screen JPEGs at reduced resolution for smaller previews", zh: "按预览尺寸降低屏幕截图的 JPEG 解码分辨率"},
   {repo: "QwenLM/qwen-code", number: 21845, date: "2026-12-24", title: "Reuse compiled .gitignore matchers across directories", zh: "让多级目录复用已编译的 .gitignore 匹配器"},
   {repo: "starixs/StarDive", number: 274, date: "2026-12-24", title: "Route ambiguous requests to open apps or folders to the planner", zh: "将未指明应用或文件夹的打开指令交给规划器"},
   {repo: "starixs/StarDive", number: 276, date: "2026-12-24", title: "Recognize direct voice commands and ask when choices tie", zh: "识别直接语音指令，在选项得分相同时请求澄清"},
