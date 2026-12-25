@@ -67,18 +67,18 @@ function hero(){
 function projects(){
   const items=[
     ['nanoRSI','nanorsi',L('Recursive self-improvement','递归自改进'),L('Can an agent improve its own harness? I test changes to prompts, memory and tool instructions while keeping the model fixed.','固定模型，让智能体迭代自己的提示词、记忆和工具使用说明，再用实验检验这些改动是否有效。'),L('Explore the study','查看实验'),'nanoRSI'],
-    ['ActionAnything','action-anything',L('Computer use','计算机操作'),L('A runtime that checks browser actions against policy, asks for approval when needed and records a replayable trace.','在智能体操作浏览器前检查动作权限，必要时请求人工确认，并保存可回放的脱敏记录。'),L('Try the demo','体验交互演示'),'action-anything']
+    ['DeepDive','deepdive',L('Computer use · macOS','桌面智能体 · macOS'),L('DeepDive works across macOS apps, checks the result of each action and can resume from a checkpoint after an interruption.','DeepDive 在多个 macOS 应用之间协作，每执行一步都会检查结果。任务中断后，可以从检查点恢复。'),L('Watch demo · 21s','观看实录 · 21 秒'),'DeepDive']
   ];
   return `<section id="projects" class="wrap block">${head(L('Selected projects','精选项目'),ext(profile+'?tab=repositories',L('All repositories','全部仓库')+icon('northeast'),'more'))}
     <div class="cards">${items.map(([name,id,area,desc,label,repo])=>`<article class="card">
       <button class="cover" data-modal="${id}" aria-label="${name} · ${label}"><img loading="lazy" decoding="async" fetchpriority="low" width="1000" height="400" src="assets/${id}.webp" alt=""></button>
       <div class="card-body">
-        <div class="title-row"><h3><button data-modal="${id}">${name}</button></h3>${ext(profile+'/'+repo,icon('github')+'<span class="sr">'+name+' GitHub</span>','source')}</div>
+        <div class="title-row"><h3><button data-modal="${id}">${id==='deepdive'?'<img width="26" height="26" src="assets/logos/deepdive.webp" alt="">':''}${name}</button></h3>${ext(profile+'/'+repo,icon('github')+'<span class="sr">'+name+' GitHub</span>','source')}</div>
         <div class="meta">${area}</div>
         <p>${desc}</p>
         <button class="more" data-modal="${id}">${label} ${icon('right')}</button>
       </div></article>`).join('')}</div>
-    <p class="credit">${L('OpenAI provided six months of ChatGPT Pro through ','OpenAI 通过 ')}${ext('https://openai.com/form/codex-for-oss/','Codex for Open Source')}${L(' to support my work on nanoRSI.',' 提供了六个月的 ChatGPT Pro 会员，用于开发 nanoRSI。')}</p>
+    <p class="credit">${L('OpenAI provided six months of ChatGPT Pro through ','OpenAI 通过 ')}${ext('https://openai.com/form/codex-for-oss/','Codex for Open Source')}${L(' to support my work on nanoRSI and DeepDive.',' 提供了六个月的 ChatGPT Pro 会员，用于开发 nanoRSI 和 DeepDive。')}</p>
   </section>`;
 }
 function openSource(){
@@ -166,34 +166,24 @@ function study(){
   <p>${L('Two recovered runs explain the 5.6 percentage point increase. The other 27 tasks had the same mean. One ungraded task was excluded.','提升的 5.6 个百分点来自两次失败恢复。其余 27 项平均分持平，另有一项无法评分，未计入平均值。')}</p>
   ${ext(lab+'harness2-lab-nanorsi',L('Full experiment','完整实验记录')+icon('northeast'),'more')}`;
 }
-function demo(){
-  return `<span class="meta">ActionAnything</span><h2 id="dialog-title">${L('Try an action policy','体验动作权限检查')}</h2>
-    <p>${L('Choose a browser action to test a sample policy. This local simulation never opens a website or sends a form.','选择一个浏览器动作来测试示例规则。这是本地模拟，不会打开外部网站或提交表单。')}</p>
-    <div class="choices">${[L('Read a page','读取页面'),L('Submit a form','提交表单'),L('Leave the allowed domain','访问域名白名单之外的网站')].map((s,i)=>'<button data-action="'+i+'" aria-pressed="false">'+s+icon('right')+'</button>').join('')}</div>
-    <div id="trace" aria-live="polite"></div>${ext(profile+'/action-anything#quick-start',L('Run the real CLI','查看命令行用法')+icon('northeast'),'more')}`;
+function deepDiveDemo(){
+  const demoUrl='https://xxwtiancai.github.io/DeepDive/';
+  return `<span class="meta">DeepDive · macOS</span>
+    <h2 id="dialog-title">${L('From Calculator to TextEdit','从计算器到文本编辑')}</h2>
+    <video controls muted autoplay playsinline aria-labelledby="dialog-title" poster="${demoUrl}assets/desktop.jpg?v=3" src="${demoUrl}assets/deepdive.mp4?v=3"></video>
+    <p>${L('With one approval, DeepDive calculates six meals at ¥128 each plus ¥45 for delivery, writes the breakdown in TextEdit and checks the ¥813 total.','一次授权后，DeepDive 用计算器算出 6 份餐费（每份 128 元）加 45 元运费，在文本编辑中写入明细，再核对 813 元的总价。')}</p>
+    <div class="references">${ext(demoUrl,L('Open demo page','打开实录页')+icon('northeast'),'more')}${ext(profile+'/DeepDive',icon('github')+' GitHub','more')}</div>`;
 }
-function simulate(id){
-  const messages=[
-    ['ALLOW',L('Reading the page fits the policy.','读取页面符合策略。')],
-    ['ASK',L('Submitting data needs your approval.','提交数据前需要你的确认。')],
-    ['DENY',L('The destination is outside the allowed domain.','目标网站不在允许范围内。')],
-    ['APPROVED',L('You approved this simulated action. Nothing was sent.','你已批准模拟动作，未发送数据。')],
-    ['REJECTED',L('You declined. The form stays unchanged.','你已拒绝，表单未修改。')]
-  ];
-  const [state,msg]=messages[id];
-  document.querySelectorAll('[data-action]').forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.action)===(id>2?1:id)));
-  $('#trace').innerHTML=`<b>${state}</b><p>${msg}</p>${id===1?'<button class="primary" data-action="3">'+L('Approve','允许')+'</button><button data-action="4">'+L('Reject','拒绝')+'</button>':''}`;
-}
+viewer.addEventListener('close',()=>viewer.replaceChildren());
 function showModal(id){
   const note=articles()[Number(id.slice(4))];
   let content;
   if(id==='scene')content='<h2 class="sr" id="dialog-title">'+L('Victoria Harbour','维多利亚港')+'</h2><img src="assets/harbour.webp" alt="Hong Kong skyline at sunset">';
   else if(id==='nanorsi')content=study();
-  else if(id==='action-anything')content=demo();
+  else if(id==='deepdive')content=deepDiveDemo();
   else content='<span class="meta">'+note[0]+'</span><h2 id="dialog-title">'+note[1]+'</h2>'+note.slice(2,5).map(t=>'<p>'+t+'</p>').join('')+'<div class="references">'+note.slice(5).map(([label,url])=>ext(url,label+icon('northeast'),'more')).join('')+'</div>';
-  viewer.className=id==='scene'?'art':'';
+  viewer.className=id==='scene'?'art':id==='deepdive'?'recording':'';
   viewer.innerHTML='<button id="close" aria-label="'+L('Close','关闭')+'">'+icon('close')+'</button>'+content;
-  if(id==='action-anything')simulate(0);
   viewer.showModal();
 }
 const timeFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -252,7 +242,6 @@ document.addEventListener('click',async event=>{
   }
   if(btn.dataset.modal)showModal(btn.dataset.modal);
   if(btn.id==='close')viewer.close();
-  if(btn.dataset.action!==undefined)simulate(+btn.dataset.action);
   if(btn.dataset.stage!==undefined){
     document.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
     document.querySelectorAll('.bar').forEach(bar=>{
