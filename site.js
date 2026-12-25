@@ -31,9 +31,9 @@ const ext = (url,label,cls='') => '<a class="'+cls+'" href="'+url+'" target="_bl
 const social = () => '<div class="social">'+[[profile,'github','GitHub'],[scholar,'scholar','Google Scholar'],['mailto:'+email,'mail',L('Email me','联系我')]].map(([url,k,label])=>'<a href="'+url+'" aria-label="'+label+'" title="'+label+'" '+(k==='mail'?'':'target="_blank" rel="noopener noreferrer"')+'>'+icon(k)+'</a>').join('')+'</div>';
 const repos = [
  ['QwenLM/qwen-code','Qwen Code','qwen.svg','Memory, context & MCP','记忆、上下文与 MCP'],
- ['starixs/StarDive','StarDive','stardive.png','Computer use & voice control','桌面智能体与语音控制'],
+ ['starixs/StarDive','StarDive','stardive.webp','Computer use & voice control','桌面智能体与语音控制'],
  ['opensandbox-group/OpenSandbox','OpenSandbox','sandbox.svg','Sandbox SDKs & isolation','沙箱 SDK 与执行隔离'],
- ['momozi1996/momo-code','MOMO CODE','momo.png','Multi-agent scheduling & skills','多智能体调度与技能评估'],
+ ['momozi1996/momo-code','MOMO CODE','momo.webp','Multi-agent scheduling & skills','多智能体调度与技能评估'],
  ['OpenHands/software-agent-sdk','OpenHands SDK','openhands.svg','Agent reliability','智能体可靠性'],
  ['strands-agents/harness-sdk','Strands Agents','strands.svg','Context & state recovery','上下文管理与状态恢复']
 ];
@@ -49,7 +49,10 @@ function header(){
 }
 function hero(){
   return `<section id="home" class="hero">
-    <div class="scene"><img fetchpriority="high" src="assets/harbour.png" alt=""><div class="water"></div><i class="signal"></i></div>
+    <div class="scene"><picture>
+      <source media="(max-width: 700px)" srcset="assets/harbour-960.webp">
+      <img fetchpriority="high" src="assets/harbour-1920.webp" alt="">
+    </picture><div class="water"></div><i class="signal"></i></div>
     <div class="wrap hero-inner">
       <div class="intro">
         <div class="role">AI ENGINEER <span>@</span> TENCENT</div>
@@ -68,7 +71,7 @@ function projects(){
   ];
   return `<section id="projects" class="wrap block">${head(L('Selected projects','精选项目'),ext(profile+'?tab=repositories',L('All repositories','全部仓库')+icon('northeast'),'more'))}
     <div class="cards">${items.map(([name,id,area,desc,label,repo])=>`<article class="card">
-      <button class="cover" data-modal="${id}" aria-label="${name} · ${label}"><img src="assets/${id}.png" alt=""></button>
+      <button class="cover" data-modal="${id}" aria-label="${name} · ${label}"><img loading="lazy" decoding="async" fetchpriority="low" width="1000" height="400" src="assets/${id}.webp" alt=""></button>
       <div class="card-body">
         <div class="title-row"><h3><button data-modal="${id}">${name}</button></h3>${ext(profile+'/'+repo,icon('github')+'<span class="sr">'+name+' GitHub</span>','source')}</div>
         <div class="meta">${area}</div>
@@ -81,7 +84,7 @@ function projects(){
 function openSource(){
   const groups=repos.map(([repo,name,logo,en,zh])=>{
     const prs=window.merges.filter(m=>m.repo===repo);
-    return `<details class="repo"><summary><img width="32" height="32" src="assets/logos/${logo}" alt=""><strong>${name}</strong><span class="topic">${L(en,zh)}</span><span class="count">${icon('branch')}${prs.length} ${L('merged','已合入')}</span>${icon('plus')}</summary>
+    return `<details class="repo"><summary><img loading="lazy" decoding="async" width="32" height="32" src="assets/logos/${logo}" alt=""><strong>${name}</strong><span class="topic">${L(en,zh)}</span><span class="count">${icon('branch')}${prs.length} ${L('merged','已合入')}</span>${icon('plus')}</summary>
     <ul>${prs.map(m=>'<li>'+ext('https://github.com/'+repo+'/pull/'+m.number,'<time>'+m.date+'</time><span>'+L(m.title,m.zh)+'</span><b>#'+m.number+'</b>'+icon('northeast'))+'</li>').join('')}</ul></details>`;
   });
   return `<section class="wrap block" id="open-source">${head(L('Open source','开源贡献'),ext(pulls,L('View on GitHub','前往 GitHub')+icon('northeast'),'more'))}
@@ -184,7 +187,7 @@ function simulate(id){
 function showModal(id){
   const note=articles()[Number(id.slice(4))];
   let content;
-  if(id==='scene')content='<h2 class="sr" id="dialog-title">'+L('Victoria Harbour','维多利亚港')+'</h2><img src="assets/harbour.png" alt="Hong Kong skyline at sunset">';
+  if(id==='scene')content='<h2 class="sr" id="dialog-title">'+L('Victoria Harbour','维多利亚港')+'</h2><img src="assets/harbour.webp" alt="Hong Kong skyline at sunset">';
   else if(id==='nanorsi')content=study();
   else if(id==='action-anything')content=demo();
   else content='<span class="meta">'+note[0]+'</span><h2 id="dialog-title">'+note[1]+'</h2>'+note.slice(2,5).map(t=>'<p>'+t+'</p>').join('')+'<div class="references">'+note.slice(5).map(([label,url])=>ext(url,label+icon('northeast'),'more')).join('')+'</div>';
@@ -212,6 +215,18 @@ function render(){
   page.innerHTML=header()+'<main>'+hero()+projects()+openSource()+experience()+publications()+notes()+'</main>'+footer();
   clock();syncNav();
 }
+// Retry transient image failures once, using a fresh URL even for a picture source.
+document.addEventListener('error', event => {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement) || img.dataset.retried) return;
+  img.dataset.retried = 'true';
+  setTimeout(() => {
+    if (!img.isConnected || img.naturalWidth) return;
+    const source = img.closest('picture')?.querySelector('source');
+    if (source && matchMedia(source.media).matches) source.srcset += '?retry=1';
+    else img.src += '?retry=1';
+  }, 800);
+}, true);
 render();
 setInterval(clock,15000);
 window.addEventListener('scroll',syncNav,{passive:true});
