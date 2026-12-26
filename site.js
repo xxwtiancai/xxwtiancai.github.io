@@ -30,8 +30,8 @@ function icon(key) {
 const ext = (url,label,cls='') => '<a class="'+cls+'" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
 const social = () => '<div class="social">'+[[profile,'github','GitHub'],[scholar,'scholar','Google Scholar'],['mailto:'+email,'mail',L('Email me','联系我')]].map(([url,k,label])=>'<a href="'+url+'" aria-label="'+label+'" title="'+label+'" '+(k==='mail'?'':'target="_blank" rel="noopener noreferrer"')+'>'+icon(k)+'</a>').join('')+'</div>';
 const repos = [
+ ['starixs/StarDive','StarDive','stardive.webp','Computer use & voice control','桌面操作与语音控制'],
  ['QwenLM/qwen-code','Qwen Code','qwen.svg','Memory, context & MCP','记忆、上下文与 MCP'],
- ['starixs/StarDive','StarDive','stardive.webp','Computer use & voice control','桌面智能体与语音控制'],
  ['opensandbox-group/OpenSandbox','OpenSandbox','sandbox.svg','Sandbox SDKs & isolation','沙箱 SDK 与执行隔离'],
  ['momozi1996/momo-code','MOMO CODE','momo.webp','Multi-agent scheduling & skills','多智能体调度与技能评估'],
  ['OpenHands/software-agent-sdk','OpenHands SDK','openhands.svg','Agent reliability','智能体可靠性'],
@@ -88,7 +88,7 @@ function openSource(){
     <ul>${prs.map(m=>'<li>'+ext('https://github.com/'+repo+'/pull/'+m.number,'<time>'+m.date+'</time><span>'+L(m.title,m.zh)+'</span><b>#'+m.number+'</b>'+icon('northeast'))+'</li>').join('')}</ul></details>`;
   });
   return `<section class="wrap block" id="open-source">${head(L('Open source','开源贡献'),ext(pulls,L('View on GitHub','前往 GitHub')+icon('northeast'),'more'))}
-    <p class="sub">${L(window.merges.length+' merged pull requests across '+repos.length+' repositories','在 '+repos.length+' 个仓库合入 '+window.merges.length+' 个 PR')} <span>·</span> <time datetime="2026-12-25">${L('As of Dec 25, 2026','截至 2026 年 12 月 25 日')}</time></p>
+    <p class="sub">${L(window.merges.length+' merged pull requests across '+repos.length+' repositories','在 '+repos.length+' 个仓库合入 '+window.merges.length+' 个 PR')} <span>·</span> <time datetime="2026-12-26">${L('As of Dec 26, 2026 (UTC+8)','截至 2026 年 12 月 26 日（北京时间）')}</time></p>
     <div class="repos">${groups.join('')}</div>
   </section>`;
 }
