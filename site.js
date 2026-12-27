@@ -55,9 +55,9 @@ function hero(){
     </picture><div class="water"></div><i class="signal"></i></div>
     <div class="wrap hero-inner">
       <div class="intro">
-        <div class="role">AI ENGINEER <span>@</span> TENCENT</div>
+        <div class="role">AI ENGINEER <span>@</span> ${L('A MAJOR INTERNET COMPANY','某互联网大厂')}</div>
         <h1>${L('Xiongwei Xiao','肖雄威')}<span>.</span></h1>
-        <p>${L('I build agent harnesses for coding and computer use. I’m exploring how agents use memory, call tools, and learn from experience.','我在腾讯为编程和桌面操作智能体设计运行框架，研究它们如何管理记忆、调用工具、从经验中学习。')}</p>
+        <p>${L('I build agent harnesses for coding and computer use. I’m exploring how agents use memory, call tools, and learn from experience.','我在某互联网大厂为编程和桌面操作智能体设计运行框架，研究它们如何管理记忆、调用工具、从经验中学习。')}</p>
         <div class="hero-links"><a href="#projects" class="primary">${L('View projects','查看项目')}${icon('down')}</a>${social()}</div>
       </div>
       <div class="art-info"><span>${icon('location')} ${L('Hong Kong','香港')} <b>·</b> <time id="time"></time></span><button data-modal="scene" aria-label="${L('View illustration','查看完整插画')}" title="${L('View illustration','查看完整插画')}">${icon('expand')}</button></div>
@@ -94,7 +94,7 @@ function openSource(){
 }
 function experience(){
   const roles=[
-    ['2026 — '+L('Present','至今'),L('Tencent','腾讯'),L('AI Software Engineer','AI 软件工程师'),L('Building agent runtimes, project memory and tool integrations for game studios.','为游戏工作室开发智能体运行框架、项目记忆和工具集成。')],
+    ['2026 — '+L('Present','至今'),L('A major internet company','某互联网大厂'),L('AI Software Engineer','AI 软件工程师'),L('Building agent runtimes, project memory and tool integrations for game studios.','为游戏工作室开发智能体运行框架、项目记忆和工具集成。')],
     ['2025',L('Baidu','百度'),L('Algorithm R&D Intern','算法研发实习生'),L('Trained object detectors to locate visual content that needs review.','训练目标检测模型，定位图像中需要审核的内容。')],
     ['2025',L('SenseTime','商汤科技'),L('Algorithm Research Intern','算法研究实习生'),L('Used reinforcement learning to improve visual reasoning in urban scenes.','用强化学习提升视觉语言模型在城市场景中的推理能力。')],
     ['2023 — 2025',L('Huawei','华为'),L('Software Development Engineer · OD','软件开发工程师 · OD'),L('Developed code generation and multimodal retrieval tools for hardware engineers.','为硬件工程师开发代码生成和多模态检索工具。')]
