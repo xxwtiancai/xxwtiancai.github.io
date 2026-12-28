@@ -67,14 +67,15 @@ function hero(){
 }
 function projects(){
   const items=[
-    ['nanoRSI','nanorsi',L('Recursive self-improvement','递归自改进'),L('Can an agent improve its own harness? I test changes to prompts, memory and tool instructions while keeping the model fixed.','固定模型，让智能体迭代自己的提示词、记忆和工具使用说明，再用实验检验这些改动是否有效。'),L('Explore the study','查看实验'),'nanoRSI'],
-    ['DeepDive','deepdive',L('Computer use · macOS','桌面智能体 · macOS'),L('DeepDive works across macOS apps, checks the result of each action and can resume from a checkpoint after an interruption.','DeepDive 在多个 macOS 应用之间协作，每执行一步都会检查结果。任务中断后，可以从检查点恢复。'),L('Watch demo · 21s','观看实录 · 21 秒'),'DeepDive']
+    ['nanoRSI','nanorsi',L('Recursive self-improvement','递归自改进'),L('I test how agents revise prompts, memory and tool instructions while the model stays fixed.','固定模型，让智能体改进提示词、记忆和工具使用说明，再用实验验证效果。'),L('Explore the study','查看实验'),'profile/nanorsi-c46398f6c7.webp'],
+    ['DeepDive','deepdive',L('Computer use · macOS','桌面智能体 · macOS'),L('A macOS agent that works across apps, verifies each step and resumes from checkpoints.','跨应用操作的 macOS 智能体，逐步验证操作结果，任务中断后可从检查点恢复。'),L('Watch demo · 21s','观看实录 · 21 秒'),'logos/deepdive.webp'],
+    ['AgentKernel','agentkernel',L('Local scheduling · Go','本地任务调度 · Go'),L('A shared queue for local builds and tests. Coding agents share CPU time and take turns writing to the same files.','让多个编程智能体共用本地构建和测试队列，分配 CPU 时间，并用互斥锁协调对同一文件的读写。'),L('Try the lock demo','体验锁调度演示'),'logos/agentkernel.svg']
   ];
   return `<section id="projects" class="wrap block">${head(L('Selected projects','精选项目'),ext(profile+'?tab=repositories',L('All repositories','全部仓库')+icon('northeast'),'more'))}
-    <div class="cards">${items.map(([name,id,area,desc,label,repo])=>`<article class="card">
+    <div class="cards">${items.map(([name,id,area,desc,label,logo])=>`<article class="card">
       <button class="cover" data-modal="${id}" aria-label="${name} · ${label}"><img loading="lazy" decoding="async" fetchpriority="low" width="1000" height="400" src="assets/${id}.webp" alt=""></button>
       <div class="card-body">
-        <div class="title-row"><h3><button data-modal="${id}">${id==='deepdive'?'<img width="26" height="26" src="assets/logos/deepdive.webp" alt="">':''}${name}</button></h3>${ext(profile+'/'+repo,icon('github')+'<span class="sr">'+name+' GitHub</span>','source')}</div>
+        <div class="title-row"><h3><button data-modal="${id}"><img width="26" height="26" src="assets/${logo}" alt="">${name}</button></h3>${ext(profile+'/'+name,icon('github')+'<span class="sr">'+name+' GitHub</span>','source')}</div>
         <div class="meta">${area}</div>
         <p>${desc}</p>
         <button class="more" data-modal="${id}">${label} ${icon('right')}</button>
@@ -175,6 +176,24 @@ function deepDiveDemo(){
     <p>${L('With one approval, DeepDive calculates six meals at ¥128 each plus ¥45 for delivery, writes the breakdown in TextEdit and checks the ¥813 total.','一次授权后，DeepDive 用计算器算出 6 份餐费（每份 128 元）加 45 元运费，在文本编辑中写入明细，再核对 813 元的总价。')}</p>
     <div class="references">${ext(demoUrl,L('Open demo page','打开实录页')+icon('northeast'),'more')}${ext(profile+'/DeepDive',icon('github')+' GitHub','more')}</div>`;
 }
+function lockDemo(){
+  return `<span class="meta">AgentKernel · ${L('Simulation','模拟演示')}</span>
+    <h2 id="dialog-title">${L('Two jobs, one output file','两个任务，一份构建产物')}</h2>
+    <p>${L('A build writes to target. A check needs to read it. Both jobs request the same lock, so the check waits until the build releases it.','构建任务写入 target 文件，检查任务需要读取它。两个任务请求同一把锁，检查任务会等构建释放锁后再读取。')}</p>
+    <pre class="queue-log" aria-live="polite"></pre>
+    <button class="primary" id="step"></button>
+    <div class="references">${ext(profile+'/AgentKernel/blob/main/examples/lock-demo',L('Demo source','演示源码')+icon('northeast'),'more')}${ext(profile+'/AgentKernel/blob/main/docs/usage'+L('','.zh-CN')+'.md',L('Usage guide','使用指南')+icon('northeast'),'more')}</div>`;
+}
+function lockStep(step){
+  const states=[
+    ['build   acquired  target\ncheck   waiting   target',L('Finish build','完成构建')],
+    ['build   released  target\ncheck   acquired  target',L('Read the file','读取文件')],
+    ['check   output    ready',L('Run again','重新演示')]
+  ];
+  $('.queue-log').textContent=states.slice(0,step+1).map(s=>s[0]).join('\n');
+  $('#step').textContent=states[step][1];
+  $('#step').dataset.next=(step+1)%states.length;
+}
 viewer.addEventListener('close',()=>viewer.replaceChildren());
 function showModal(id){
   const note=articles()[Number(id.slice(4))];
@@ -182,9 +201,11 @@ function showModal(id){
   if(id==='scene')content='<h2 class="sr" id="dialog-title">'+L('Victoria Harbour','维多利亚港')+'</h2><img src="assets/harbour.webp" alt="Hong Kong skyline at sunset">';
   else if(id==='nanorsi')content=study();
   else if(id==='deepdive')content=deepDiveDemo();
+  else if(id==='agentkernel')content=lockDemo();
   else content='<span class="meta">'+note[0]+'</span><h2 id="dialog-title">'+note[1]+'</h2>'+note.slice(2,5).map(t=>'<p>'+t+'</p>').join('')+'<div class="references">'+note.slice(5).map(([label,url])=>ext(url,label+icon('northeast'),'more')).join('')+'</div>';
   viewer.className=id==='scene'?'art':id==='deepdive'?'recording':'';
   viewer.innerHTML='<button id="close" aria-label="'+L('Close','关闭')+'">'+icon('close')+'</button>'+content;
+  if(id==='agentkernel')lockStep(0);
   viewer.showModal();
 }
 const timeFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -243,6 +264,7 @@ document.addEventListener('click',async event=>{
   }
   if(btn.dataset.modal)showModal(btn.dataset.modal);
   if(btn.id==='close')viewer.close();
+  if(btn.id==='step')lockStep(Number(btn.dataset.next));
   if(btn.dataset.stage!==undefined){
     document.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
     document.querySelectorAll('.bar').forEach(bar=>{
