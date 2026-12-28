@@ -100,6 +100,7 @@ summary{display:flex;align-items:center;gap:17px;cursor:pointer;list-style:none;
 summary::-webkit-details-marker{display:none}
 summary img{object-fit:contain}
 summary strong{font-size:19px;font-weight:580;letter-spacing:-.025em;min-width:185px}
+.collab{display:inline-block;vertical-align:middle;margin-left:9px;padding:2px 6px;border-radius:5px;color:#ffab88;background:#ff855d16;font:500 11px/1.4 Geist,sans-serif;letter-spacing:0}
 summary:hover strong,.note:hover strong,details[open] strong{color:var(--warm)}
 .topic{color:var(--muted);font-size:15px}
 .count{margin-left:auto;gap:7px;font-size:12px;color:#b2bed0}
@@ -302,6 +303,7 @@ html[lang=zh-CN] .intro p{line-height:1.9;letter-spacing:.015em}
  dialog p{font-size:15px}
 }
 @media(max-width:390px){
+ .collab{display:block;width:fit-content;margin:2px 0 0}
  .actions{gap:11px}.brand img{width:24px}.brand{font-size:16px}
  .top{gap:4px}.count .ic{display:none}
  .hero-links{gap:14px}.social{gap:11px}

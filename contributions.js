@@ -1,5 +1,16 @@
 // Public upstream pull requests, newest first. Dates use UTC+8.
 window.merges = [
+  {repo: "QwenLM/qwen-code", number: 17320, date: "2026-12-28", title: "Let the model check its remaining context budget with a read-only tool", zh: "新增只读工具，让模型查询剩余上下文预算"},
+  {repo: "QwenLM/qwen-code", number: 17321, date: "2026-12-28", title: "Estimate image token use from resolution", zh: "按图片分辨率估算图像占用的 Token 数"},
+  {repo: "starixs/StarDive", number: 615, date: "2026-12-28", title: "Recognize more ways to tell a voice agent to stop in Chinese", zh: "识别带前缀、宾语或否定动词的中文停止指令"},
+  {repo: "starixs/StarDive", number: 592, date: "2026-12-27", title: "Use Chinese position cues to distinguish controls with the same name", zh: "根据中文方位词区分同名控件"},
+  {repo: "starixs/StarDive", number: 606, date: "2026-12-27", title: "Recognize standalone voice commands that start with verbs other than “点”", zh: "支持以“点”之外的动词开头的独立语音指令"},
+  {repo: "starixs/StarDive", number: 562, date: "2026-12-27", title: "Ask for confirmation before clear, reset or dissolve actions in Chinese", zh: "执行中文清空、重置或解散指令前请求确认"},
+  {repo: "MiG-NJU/MiniSkydive", number: 105, date: "2026-12-27", title: "Preserve alternating roles when retrying a reflection request", zh: "重试反思请求时保持用户与助手角色交替"},
+  {repo: "MiG-NJU/MiniSkydive", number: 99, date: "2026-12-27", title: "Resolve time-only recall windows that cross midnight", zh: "修复只指定时间时跨午夜的历史检索范围"},
+  {repo: "MiG-NJU/MiniSkydive", number: 94, date: "2026-12-27", title: "Limit archived screenshots in long-running sessions", zh: "限制长时间运行的会话所保留的历史截图"},
+  {repo: "starixs/StarDive", number: 601, date: "2026-12-27", title: "Use only visible control names when scoring choices", zh: "只按控件的可见名称为候选项打分"},
+  {repo: "opensandbox-group/OpenSandbox", number: 4143, date: "2026-12-27", title: "Add MCP tools to pause and resume sandboxes", zh: "新增用于暂停和恢复沙箱的 MCP 工具"},
   {repo: "opensandbox-group/OpenSandbox", number: 4147, date: "2026-12-26", title: "Prevent C# wake retries from replaying redirected requests", zh: "避免 C# SDK 在唤醒重试时重复执行已重定向的请求"},
   {repo: "starixs/StarDive", number: 505, date: "2026-12-26", title: "Recognize English ordinals beyond tenth in voice commands", zh: "识别语音指令中超过第十位的英文序数"},
   {repo: "starixs/StarDive", number: 527, date: "2026-12-26", title: "Require confirmation after Tab completion changes a terminal command", zh: "终端命令经 Tab 补全后，执行前请求确认"},

@@ -30,12 +30,13 @@ function icon(key) {
 const ext = (url,label,cls='') => '<a class="'+cls+'" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
 const social = () => '<div class="social">'+[[profile,'github','GitHub'],[scholar,'scholar','Google Scholar'],['mailto:'+email,'mail',L('Email me','联系我')]].map(([url,k,label])=>'<a href="'+url+'" aria-label="'+label+'" title="'+label+'" '+(k==='mail'?'':'target="_blank" rel="noopener noreferrer"')+'>'+icon(k)+'</a>').join('')+'</div>';
 const repos = [
- ['starixs/StarDive','StarDive','stardive.webp','Computer use & voice control','桌面操作与语音控制'],
- ['QwenLM/qwen-code','Qwen Code','qwen.svg','Memory, context & MCP','记忆、上下文与 MCP'],
- ['opensandbox-group/OpenSandbox','OpenSandbox','sandbox.svg','Sandbox SDKs & isolation','沙箱 SDK 与执行隔离'],
- ['momozi1996/momo-code','MOMO CODE','momo.webp','Multi-agent scheduling & skills','多智能体调度与技能评估'],
- ['OpenHands/software-agent-sdk','OpenHands SDK','openhands.svg','Agent reliability','智能体可靠性'],
- ['strands-agents/harness-sdk','Strands Agents','strands.svg','Context & state recovery','上下文管理与状态恢复']
+ ['starixs/StarDive','StarDive','logos/stardive.webp','Voice control & UI grounding','语音控制与界面定位',['Collaborator','协作者']],
+ ['QwenLM/qwen-code','Qwen Code','logos/qwen.svg','Memory, context & MCP','记忆、上下文与 MCP'],
+ ['opensandbox-group/OpenSandbox','OpenSandbox','logos/sandbox.svg','Sandbox SDKs & MCP','沙箱 SDK 与 MCP'],
+ ['momozi1996/momo-code','MOMO CODE','logos/momo.webp','Multi-agent scheduling & skills','多智能体调度与技能评估'],
+ ['MiG-NJU/MiniSkydive','MiniSkydive','profile/mini-346396d8f9.webp','Visual memory & reflection','视觉记忆与反思'],
+ ['OpenHands/software-agent-sdk','OpenHands SDK','logos/openhands.svg','Agent reliability','智能体可靠性'],
+ ['strands-agents/harness-sdk','Strands Agents','logos/strands.svg','Context & state recovery','上下文管理与状态恢复']
 ];
 const navItems=()=>[['home',L('Home','首页')],['projects',L('Projects','项目')],['open-source',L('Open source','开源')],['experience',L('Experience','经历')],['publications',L('Publications','论文')],['notes',L('Notes','笔记')]];
 const head = (title,extra='') => '<div class="section-head"><h2>'+title+'</h2>'+extra+'</div>';
@@ -57,7 +58,7 @@ function hero(){
       <div class="intro">
         <div class="role">AI ENGINEER <span>@</span> ${L('A MAJOR INTERNET COMPANY','某互联网大厂')}</div>
         <h1>${L('Xiongwei Xiao','肖雄威')}<span>.</span></h1>
-        <p>${L('I build agent harnesses for coding and computer use. I’m exploring how agents use memory, call tools, and learn from experience.','我在某互联网大厂为编程和桌面操作智能体设计运行框架，研究它们如何管理记忆、调用工具、从经验中学习。')}</p>
+        <p>${L('I build agent harnesses for coding and computer use. As a StarDive collaborator, I work on voice commands and how agents identify controls on screen.','我在某互联网大厂开发编程和桌面操作智能体。作为 StarDive 协作者，我参与改进语音指令识别和界面控件定位。')}</p>
         <div class="hero-links"><a href="#projects" class="primary">${L('View projects','查看项目')}${icon('down')}</a>${social()}</div>
       </div>
       <div class="art-info"><span>${icon('location')} ${L('Hong Kong','香港')} <b>·</b> <time id="time"></time></span><button data-modal="scene" aria-label="${L('View illustration','查看完整插画')}" title="${L('View illustration','查看完整插画')}">${icon('expand')}</button></div>
@@ -82,13 +83,13 @@ function projects(){
   </section>`;
 }
 function openSource(){
-  const groups=repos.map(([repo,name,logo,en,zh])=>{
+  const groups=repos.map(([repo,name,logo,en,zh,role])=>{
     const prs=window.merges.filter(m=>m.repo===repo);
-    return `<details class="repo"><summary><img loading="lazy" decoding="async" width="32" height="32" src="assets/logos/${logo}" alt=""><strong>${name}</strong><span class="topic">${L(en,zh)}</span><span class="count">${icon('branch')}${prs.length} ${L('merged','已合入')}</span>${icon('plus')}</summary>
+    return `<details class="repo"><summary><img loading="lazy" decoding="async" width="32" height="32" src="assets/${logo}" alt=""><strong>${name}${role?`<small class="collab">${L(...role)}</small>`:""}</strong><span class="topic">${L(en,zh)}</span><span class="count">${icon('branch')}${prs.length} ${L('merged','已合入')}</span>${icon('plus')}</summary>
     <ul>${prs.map(m=>'<li>'+ext('https://github.com/'+repo+'/pull/'+m.number,'<time>'+m.date+'</time><span>'+L(m.title,m.zh)+'</span><b>#'+m.number+'</b>'+icon('northeast'))+'</li>').join('')}</ul></details>`;
   });
   return `<section class="wrap block" id="open-source">${head(L('Open source','开源贡献'),ext(pulls,L('View on GitHub','前往 GitHub')+icon('northeast'),'more'))}
-    <p class="sub">${L(window.merges.length+' merged pull requests across '+repos.length+' repositories','在 '+repos.length+' 个仓库合入 '+window.merges.length+' 个 PR')} <span>·</span> <time datetime="2026-12-26">${L('As of Dec 26, 2026 (UTC+8)','截至 2026 年 12 月 26 日（北京时间）')}</time></p>
+    <p class="sub">${L(window.merges.length+' merged pull requests across '+repos.length+' repositories','在 '+repos.length+' 个仓库合入 '+window.merges.length+' 个 PR')} <span>·</span> <time datetime="2026-12-28">${L('As of Dec 28, 2026 (UTC+8)','截至 2026 年 12 月 28 日（北京时间）')}</time></p>
     <div class="repos">${groups.join('')}</div>
   </section>`;
 }
